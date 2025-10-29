@@ -2,11 +2,8 @@
 using Application.DTOs.ProductCategory;
 using Application.IRepository;
 using Core.Entities;
-using Domain.Entities;
-using Domain.Enums;
 using Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using System.Net.WebSockets;
 
 namespace Infrastructure.Repositories
 {
@@ -49,7 +46,7 @@ namespace Infrastructure.Repositories
 			await _context.SaveChangesAsync();
 		}
 
-		public async Task<List<ProductCategoryItemDTO>> Search(BaseQueryDTO model)
+		public async Task<List<ProductCategoryItemDTO>> Search(QueryDTO model)
 		{
 			var query = _context.ProductCategories.Where(t => t.TrangThai).AsQueryable();
 

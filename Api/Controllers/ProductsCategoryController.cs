@@ -46,11 +46,17 @@ namespace Api.Controllers
 		}
 
 		[HttpGet("search")]
-		public async Task<BaseResponseDTO<List<ProductCategoryItemDTO>>> Search([FromQuery] BaseQueryDTO model)
+		public async Task<BaseResponseDTO<List<ProductCategoryItemDTO>>> Search([FromQuery] BaseQueryDTO request)
 		{
-			model.ActionBy = UserId;
-			model.LanguageKey = Language;
-			model.IsAdmin = IsAdmin;
+			var model = new QueryDTO()
+			{
+				ActionBy = UserId,
+				LanguageKey = Language,
+				IsAdmin = IsAdmin,
+				Page = request.Page,
+				PageSize = request.PageSize,
+				Keyword = request.Keyword,
+			};
 
 			var result = await HandleException(_service.Search(model));
 

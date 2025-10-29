@@ -66,7 +66,7 @@ namespace Application.Services
 			return result;
 		}
 
-		public async Task<List<ProductCategoryItemDTO>> Search(BaseQueryDTO model)
+		public async Task<List<ProductCategoryItemDTO>> Search(QueryDTO model)
 		{
 			// validate
 			//if (id <= 0)

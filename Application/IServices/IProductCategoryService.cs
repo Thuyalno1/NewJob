@@ -10,7 +10,7 @@ namespace Application.Services
 	{
 		Task<ProductCategoryBaseDTO?> GetProductCategory(int id);
 		Task<bool> Create(BaseRequestDTO<CreateProductCategoryDTO> model);
-		Task<List<ProductCategoryItemDTO>> Search(BaseQueryDTO model);
+		Task<List<ProductCategoryItemDTO>> Search(QueryDTO model);
 		//Task<List<Product>> GetAllProductsAsync();
 		//Task AddProductAsync(string name, decimal price);
 	}
