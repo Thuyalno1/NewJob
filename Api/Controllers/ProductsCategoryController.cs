@@ -32,11 +32,15 @@ namespace Api.Controllers
 		}
 
 		[HttpPost]
-		public async Task<BaseResponseDTO<bool>> Create(BaseRequestDTO<CreateProductCategoryDTO> model)
+		public async Task<BaseResponseDTO<bool>> Create(CreateProductCategoryDTO request)
 		{
-			model.ActionBy = UserId;
-			model.LanguageKey = Language;
-			model.IsAdmin = IsAdmin;
+			var model = new BaseRequestDTO<CreateProductCategoryDTO>()
+			{
+				ActionBy = UserId,
+				LanguageKey = Language,
+				IsAdmin = IsAdmin,
+				Request = request,
+			};
 
 			return await HandleException(_service.Create(model));
 		}
