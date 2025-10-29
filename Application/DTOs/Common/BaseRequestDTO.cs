@@ -3,7 +3,7 @@
 	public class BaseRequestDTO
 	{
 		public int ActionBy { get; set; }
-		public int LanguageKey { get; set; }
+		public string LanguageKey { get; set; }
 		public bool IsAdmin { get; set; }
 	}
 

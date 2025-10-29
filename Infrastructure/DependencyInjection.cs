@@ -15,6 +15,7 @@ namespace Infrastructure
 			services.AddDbContext<AppDbContext>(opt => opt.UseSqlServer(connectionString));
 
 			services.AddScoped<IProductRepository, ProductRepository>();
+			services.AddScoped<IProductCategoryRepository, ProductCategoryRepository>();
 
 			services.AddScoped<IService1, Service1>();
 

@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using Core.Entities;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -13,6 +14,7 @@ namespace Infrastructure.Persistence
 		public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
 		public DbSet<Product> Products => Set<Product>();
+		public DbSet<ProductCategory> ProductCategories => Set<ProductCategory>();
 
 		protected override void OnModelCreating(ModelBuilder modelBuilder)
 		{

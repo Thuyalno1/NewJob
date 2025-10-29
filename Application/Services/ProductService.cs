@@ -47,16 +47,5 @@ namespace Application.Services
 			};
 			await _repository.AddAsync(product);
 		}
-
-		public async Task AddProductAsync(string name, decimal price)
-		{
-			var product = new Product
-			{
-				Name = name,
-				Price = price,
-				Status = Domain.Enums.ProductStatus.Active
-			};
-			await _repository.AddAsync(product);
-		}
 	}
 }
