@@ -58,9 +58,9 @@ async Task Init(WebApplication app)
 	{
 		var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-		//if (db.Database.GetPendingMigrations().Any())
-		//{
-		//	db.Database.Migrate();
-		//}
+		if (db.Database.GetPendingMigrations().Any())
+		{
+			db.Database.Migrate();
+		}
 	}
 }

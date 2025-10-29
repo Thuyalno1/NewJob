@@ -12,7 +12,7 @@ namespace Infrastructure
 	{
 		public static IServiceCollection AddInfrastructure(this IServiceCollection services, string connectionString)
 		{
-			services.AddDbContext<AppDbContext>(opt => opt.UseNpgsql(connectionString));
+			services.AddDbContext<AppDbContext>(opt => opt.UseSqlServer(connectionString));
 
 			services.AddScoped<IProductRepository, ProductRepository>();
 

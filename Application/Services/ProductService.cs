@@ -32,9 +32,20 @@ namespace Application.Services
 
 		public async Task<List<Product>> GetAllProductsAsync()
 		{
-			return await _service1.GetAllProducts();
+			//return await _service1.GetAllProducts();
 
-			//return await _repository.GetAllAsync();
+			return await _repository.GetAllAsync();
+		}
+
+		public async Task AddProductAsync(string name, decimal price)
+		{
+			var product = new Product
+			{
+				Name = name,
+				Price = price,
+				Status = Domain.Enums.ProductStatus.Active
+			};
+			await _repository.AddAsync(product);
 		}
 
 		public async Task AddProductAsync(string name, decimal price)
