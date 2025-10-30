@@ -5,6 +5,7 @@ using Infrastructure.Persistence;
 using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Application.Services;
 
 namespace Infrastructure
 {
@@ -16,6 +17,8 @@ namespace Infrastructure
 
 			services.AddScoped<IProductRepository, ProductRepository>();
 			services.AddScoped<IProductCategoryRepository, ProductCategoryRepository>();
+            services.AddScoped<IArticleRepository, ArticleRepository>();
+            services.AddScoped<IArticleLanguageRepository, ArticleLanguageRepository>();
 
 			services.AddScoped<IService1, Service1>();
 

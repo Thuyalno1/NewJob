@@ -13,8 +13,12 @@ namespace Infrastructure.Persistence
 	{
 		public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
+
 		public DbSet<Product> Products => Set<Product>();
 		public DbSet<ProductCategory> ProductCategories => Set<ProductCategory>();
+		public DbSet<Article> Articles => Set<Article>();
+		public DbSet<ArticleLanguege> ArticleLangueges => Set<ArticleLanguege>();
+
 
 		protected override void OnModelCreating(ModelBuilder modelBuilder)
 		{
